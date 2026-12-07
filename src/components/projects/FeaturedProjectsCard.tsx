@@ -25,7 +25,7 @@ export default function FeaturedProjectsCard({
         rel="noopener noreferrer"
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800"
+        className="relative block aspect-16/10 overflow-hidden bg-slate-100 dark:bg-slate-800"
       >
         <img
           src={project.imageUrl}
@@ -45,7 +45,7 @@ export default function FeaturedProjectsCard({
           </span>
         )}
 
-        <span className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <span className="absolute inset-0 flex items-end justify-end bg-linear-to-t from-slate-950/70 via-slate-950/10 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-sm">
             Visit live site
             <FaArrowUpRightFromSquare aria-hidden="true" className="text-[10px]" />

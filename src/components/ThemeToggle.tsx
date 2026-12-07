@@ -24,7 +24,7 @@ export default function ThemeToggle({
       title={label}
       className={`group inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-950 ${className}`}
     >
-      <span className="relative flex h-[18px] w-[18px] items-center justify-center">
+      <span className="relative flex h-4.5 w-4.5 items-center justify-center">
         <FaSun
           aria-hidden="true"
           className={`absolute text-base transition-all duration-300 ${

@@ -29,7 +29,7 @@ export default function Projects({ projectsDataPromise }: ProjectsPropsTypes) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-blue-500/40 to-transparent"
       />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
