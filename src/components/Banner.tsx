@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import type { PointerEvent } from "react";
 import {
   FaArrowRight,
   FaCircleCheck,
@@ -41,12 +42,15 @@ const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950";
 
 // Rotating 3D dot sphere drawn on a 2D canvas (no three.js needed)
-function DotSphere({ pointer }) {
-  const canvasRef = useRef(null);
+type Pointer = { x: number; y: number };
+
+function DotSphere({ pointer }: { pointer: { current: Pointer } }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const COUNT = 420;
     const dots = Array.from({ length: COUNT }, (_, i) => {
@@ -115,16 +119,17 @@ function DotSphere({ pointer }) {
 }
 
 export default function Banner() {
-  const sceneRef = useRef(null);
-  const pointer = useRef({ x: 0, y: 0 });
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const pointer = useRef<Pointer>({ x: 0, y: 0 });
 
-  const handleMove = (event) => {
-    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const handleMove = (event: PointerEvent<HTMLElement>) => {
+    const scene = sceneRef.current;
+    if (!scene || event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const box = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width - 0.5;
     const y = (event.clientY - box.top) / box.height - 0.5;
     pointer.current = { x, y };
-    const style = sceneRef.current.style;
+    const style = scene.style;
     style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 16}deg)`;
     style.setProperty("--gx", `${(x + 0.5) * 100}%`);
     style.setProperty("--gy", `${(y + 0.5) * 100}%`);
@@ -132,7 +137,7 @@ export default function Banner() {
 
   const handleLeave = () => {
     pointer.current = { x: 0, y: 0 };
-    sceneRef.current.style.transform = "rotateY(0deg) rotateX(0deg)";
+    if (sceneRef.current) sceneRef.current.style.transform = "rotateY(0deg) rotateX(0deg)";
   };
 
   return (
