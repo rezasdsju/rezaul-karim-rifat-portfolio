@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { PointerEvent } from "react";
+import { SiExpress, SiMongodb, SiNodedotjs, SiPostgresql } from "react-icons/si";
 import {
   FaArrowRight,
   FaCircleCheck,
@@ -40,6 +41,25 @@ const quickFacts = [
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950";
+
+// pos = where the floating 3D icon sits in the banner
+const backend = [
+  { name: "Node.js", icon: SiNodedotjs, color: "text-green-600", pos: "left-2 top-3 lg:left-[4%]", delay: "0s" },
+  { name: "Express", icon: SiExpress, color: "text-slate-800 dark:text-white", pos: "right-2 top-3 lg:right-[5%]", delay: "-2s" },
+  { name: "PostgreSQL", icon: SiPostgresql, color: "text-sky-700 dark:text-sky-400", pos: "left-[49%] top-16 hidden lg:flex", delay: "-4s" },
+  { name: "MongoDB", icon: SiMongodb, color: "text-emerald-600", pos: "left-[47%] bottom-44 hidden lg:flex", delay: "-6s" },
+];
+
+const motionCss = `
+@media (prefers-reduced-motion:no-preference){
+ .bk-spin{animation:bk-spin 8s ease-in-out infinite}
+ .bk-node{animation:bk-glow 4s ease-in-out infinite}
+ .bk-dot{animation:bk-run 4s linear infinite}
+}
+@keyframes bk-spin{0%,100%{transform:perspective(500px) rotateY(-35deg) translateY(0)}50%{transform:perspective(500px) rotateY(35deg) translateY(-14px)}}
+@keyframes bk-glow{0%,30%,100%{transform:scale(1);box-shadow:0 0 0 rgba(37,99,235,0)}12%{transform:scale(1.18) translateY(-4px);box-shadow:0 0 24px rgba(37,99,235,.55)}}
+@keyframes bk-run{from{left:0}to{left:100%}}
+`;
 
 // Rotating 3D dot sphere drawn on a 2D canvas (no three.js needed)
 type Pointer = { x: number; y: number };
@@ -154,6 +174,13 @@ export default function Banner() {
         <div className="absolute -left-40 top-44 h-80 w-80 rounded-full bg-sky-100 blur-3xl dark:bg-sky-500/10" />
       </div>
 
+      <style>{motionCss}</style>
+      {backend.map(({ name, icon: Icon, color, pos, delay }) => (
+        <div key={name} aria-hidden="true" className={`bk-spin pointer-events-none absolute flex rounded-2xl border border-slate-200 bg-white/90 p-2.5 text-2xl shadow-xl lg:p-4 lg:text-3xl dark:border-white/10 dark:bg-slate-900/90 ${pos}`} style={{ animationDelay: delay }}>
+          <Icon className={color} />
+        </div>
+      ))}
+
       <div className="mx-auto grid max-w-6xl items-center gap-20 px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:pt-24">
         <div className="animate-rise relative z-10">
           <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/80 px-3 py-1 text-xs font-semibold text-blue-700 backdrop-blur dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-300">
@@ -171,7 +198,7 @@ export default function Banner() {
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
             I turn ideas into responsive web applications with React, TypeScript,
-            Next.js, and Django, from the interface down to the API.
+            Next.js, Node.js, Express, and Django, with PostgreSQL or MongoDB behind them.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -183,6 +210,23 @@ export default function Banner() {
               Download CV
               <FaDownload aria-hidden="true" className="text-xs" />
             </a>
+          </div>
+
+          {/* request flow: each node lights up in turn */}
+          <div className="relative mt-10 max-w-md">
+            <div aria-hidden="true" className="absolute left-6 right-6 top-6 h-0.5 bg-blue-200 dark:bg-blue-400/30">
+              <span className="bk-dot absolute -top-[5px] h-3 w-3 -translate-x-1/2 rounded-full bg-blue-600 shadow-[0_0_14px_4px_rgba(37,99,235,0.6)]" />
+            </div>
+            <ul aria-label="Backend stack" className="relative flex justify-between">
+              {backend.map(({ name, icon: Icon, color }, i) => (
+                <li key={name} className="flex flex-col items-center gap-2">
+                  <span className="bk-node flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-white text-2xl dark:border-white/10 dark:bg-slate-900" style={{ animationDelay: `${i}s` }}>
+                    <Icon aria-hidden="true" className={color} />
+                  </span>
+                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">{name}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="mt-10 flex items-center gap-3">
