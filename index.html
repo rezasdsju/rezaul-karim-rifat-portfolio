@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta id="theme-color" name="theme-color" content="#ffffff" />
+    <meta id="theme-color" name="theme-color" content="#020617" />
     <meta name="color-scheme" content="light dark" />
 
     <script>
@@ -11,16 +11,15 @@
       (function () {
         try {
           var stored = localStorage.getItem("theme");
-          var isDark = stored
-            ? stored === "dark"
-            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var isDark = stored ? stored === "dark" : true;
           document.documentElement.setAttribute(
             "data-theme",
             isDark ? "dark" : "light",
           );
           document.documentElement.style.colorScheme = isDark ? "dark" : "light";
         } catch (error) {
-          document.documentElement.setAttribute("data-theme", "light");
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.style.colorScheme = "dark";
         }
       })();
     </script>

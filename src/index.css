@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: light --default, dark --prefersdark;
+  themes: dark --default, light;
 }
 
 /* Theme switching is driven by data-theme on <html>, not the OS alone. */

@@ -16,8 +16,7 @@ function getInitialTheme(): Theme {
  * Keeps <html data-theme> in sync with the user's choice.
  *
  * The inline script in index.html sets the first paint; this hook takes over
- * afterwards and only writes to localStorage when the user toggles, so the
- * site keeps following the OS theme until an explicit choice is made.
+ * afterwards and persists a theme only when the user toggles.
  */
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
@@ -32,27 +31,6 @@ export function useTheme() {
       meta.content = theme === "dark" ? "#020617" : "#ffffff";
     }
   }, [theme]);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const onChange = (event: MediaQueryListEvent) => {
-      let stored: string | null = null;
-
-      try {
-        stored = localStorage.getItem(STORAGE_KEY);
-      } catch {
-        stored = null;
-      }
-
-      if (!stored) {
-        setTheme(event.matches ? "dark" : "light");
-      }
-    };
-
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme((current) => {

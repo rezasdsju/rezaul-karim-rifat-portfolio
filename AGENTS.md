@@ -26,7 +26,7 @@ Run `npm run lint` and `npm run build` before finishing; there are no unit or in
 
 - Tailwind 4 is CSS-first: `src/index.css` contains `@import "tailwindcss";` and `@plugin "daisyui";`, wired through `@tailwindcss/vite` in `vite.config.ts`. There is no `tailwind.config.js`; do not add one.
 - The visual system is intentionally small: white/slate surfaces, blue-700 accent, one card style, `max-w-6xl` containers. Reuse the existing utility patterns rather than adding new accent colors or gradients.
-- daisyUI supplies classes such as `btn`; the theme is set via `data-theme="light"` in `index.html`.
+- daisyUI supplies classes such as `btn`; the theme defaults to dark and is set via `data-theme` in `index.html`. The nav toggle persists the user's choice in local storage.
 - No path alias is configured; use relative imports.
 
 ## SEO and metadata
